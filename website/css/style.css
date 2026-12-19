@@ -365,3 +365,13 @@ svg.i{width:1.2em;height:1.2em;flex:none;fill:none;stroke:currentColor;stroke-wi
 .f-contact li,.f-contact li>a{display:flex;align-items:flex-start;gap:12px}
 .f-contact svg.i{width:20px;height:20px;margin-top:2px;flex:none;color:var(--accent-light)}
 .f-contact li>a span,.f-contact li{overflow-wrap:anywhere}
+/* Frosted glass quote form in the hero (matches the "Trusted by" badge) */
+.quote-card.hero-form{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.24);box-shadow:0 30px 60px -24px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.18);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%)}
+.quote-card.hero-form h2{color:#fff}
+.quote-card.hero-form p,.quote-card.hero-form .form-note{color:rgba(255,255,255,.78)}
+.quote-card.hero-form .form label{color:#fff}
+.quote-card.hero-form .form input,.quote-card.hero-form .form select{background-color:rgba(255,255,255,.14);border-color:rgba(255,255,255,.32);color:#fff}
+.quote-card.hero-form .form input::placeholder{color:rgba(255,255,255,.65)}
+.quote-card.hero-form .form input:focus,.quote-card.hero-form .form select:focus{border-color:#fff;background-color:rgba(255,255,255,.2);box-shadow:0 0 0 4px rgba(255,255,255,.18)}
+.quote-card.hero-form .form select option{color:var(--text);background:#fff}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.quote-card.hero-form{background:rgba(10,31,68,.88)}}
