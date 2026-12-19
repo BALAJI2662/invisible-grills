@@ -1,0 +1,65 @@
+{
+  "_help": "Change the values below, then run:  python build.py   Leave a value empty (\"\") to hide it on the site.",
+
+  "business_name": "Jogendra Invisible Grills",
+  "short_name": "Jogendra",
+  "tagline": "Invisible Grills",
+
+  "phone": "+91 90320 79547",
+  "whatsapp": "+91 90320 79547",
+  "email": "Jogendrayeripalli809@gmail.com",
+
+  "city": "Bangalore",
+  "state": "Karnataka",
+  "address": "",
+  "map_link": "",
+  "hours": "Mon - Sun: Open 24 hours",
+  "hours_schema": "Mo-Su 00:00-23:59",
+
+  "areas": [
+    "Whitefield",
+    "Electronic City",
+    "Sarjapur Road",
+    "HSR Layout",
+    "Marathahalli",
+    "Hebbal",
+    "Yelahanka",
+    "JP Nagar",
+    "Bannerghatta Road",
+    "Hennur"
+  ],
+
+  "years_experience": "3+",
+  "installations_done": "300+",
+  "warranty": "",
+  "price_from": "",
+
+  "domain": "https://www.example.com",
+
+  "form_endpoint": "",
+
+  "specs": [
+    ["Cable", "316 grade stainless steel"],
+    ["Cable thickness", "2 mm / 2.5 mm / 3 mm"],
+    ["Cable gap", "2 inch / 3 inch / 4 inch"],
+    ["Frame / track", "Aluminium, powder coated"],
+    ["Direction", "Vertical or horizontal"]
+  ],
+
+  "google_site_verification": "",
+  "bing_site_verification": "",
+  "facebook_domain_verification": "",
+
+  "gtm_id": "",
+  "google_ads_id": "",
+  "google_ads_call_label": "",
+  "meta_pixel_id": "",
+
+  "social": {
+    "instagram": "https://www.instagram.com/msn_invisible_grills/",
+    "facebook": "",
+    "youtube": ""
+  },
+
+  "reviews": []
+}

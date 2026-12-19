@@ -1,0 +1,14 @@
+# Preview copies for showing clients (rebuilt by build.py)
+Jogendra-Website-Preview/
+*.zip
+
+# Raw videos (not used on the site; contain people) and internal client documents
+images/videos/
+client-checklist/
+
+# Local editor / tool settings
+.claude/settings.local.json
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
