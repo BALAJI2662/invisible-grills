@@ -1,0 +1,10 @@
+// Cloudflare hosting settings: publish the ready-made "website" folder as a static site.
+// Cloudflare runs "npx wrangler deploy" on every push to main.
+{
+  "name": "invisible-grills",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "./website",
+    "not_found_handling": "404-page"
+  }
+}
