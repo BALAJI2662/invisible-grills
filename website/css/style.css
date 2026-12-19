@@ -395,3 +395,10 @@ html{overflow-x:clip}
 @supports not (overflow-x:clip){html,body{overflow-x:hidden}}
 /* Header glass: more solid on phones so dark sections don't show through */
 @media (max-width:900px){.header::before{background:rgba(255,255,255,.9)}}
+/* Smart phone call bar: floating pill that slides away when not needed */
+@media (max-width:900px){
+  .mbar{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));padding:8px;gap:8px;border-radius:22px;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.72);box-shadow:0 12px 30px -10px rgba(10,31,77,.35);transition:transform .32s ease,opacity .32s ease;will-change:transform}
+  .mbar a{padding:13px 10px;border-radius:15px}
+  .mbar.mbar-hide{transform:translateY(calc(100% + 30px));opacity:0;pointer-events:none}
+}
+@media (prefers-reduced-motion:reduce){.mbar{transition:none}}

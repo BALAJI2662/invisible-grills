@@ -207,3 +207,33 @@
   }, { threshold: 0.5 });
   nums.forEach(function (n) { io.observe(n); });
 })();
+
+/* ---- Smart phone call bar ----
+   Hidden while the hero's own Call / WhatsApp buttons are on screen, while the
+   footer contact list is showing, and while scrolling down. Comes back when the
+   visitor scrolls up or stops scrolling for a moment. */
+(function () {
+  var bar = document.querySelector('.mbar');
+  if (!bar) return;
+  var heroCta = document.querySelector('.hero .btn-call');
+  var footer = document.querySelector('.footer');
+  var heroVisible = !!heroCta, footerVisible = false, scrollingDown = false, typing = false;
+  var lastY = window.scrollY, idle;
+  function update() { bar.classList.toggle('mbar-hide', heroVisible || footerVisible || scrollingDown || typing); }
+  if ('IntersectionObserver' in window) {
+    if (heroCta) new IntersectionObserver(function (e) { heroVisible = e[0].isIntersecting; update(); }).observe(heroCta);
+    if (footer) new IntersectionObserver(function (e) { footerVisible = e[0].isIntersecting; update(); }, { rootMargin: '0px 0px -35% 0px' }).observe(footer);
+  } else { heroVisible = false; }
+  window.addEventListener('scroll', function () {
+    var y = window.scrollY;
+    if (Math.abs(y - lastY) < 6) return;
+    scrollingDown = y > lastY && y > 200;
+    lastY = y;
+    update();
+    clearTimeout(idle);
+    idle = setTimeout(function () { scrollingDown = false; update(); }, 1200);
+  }, { passive: true });
+  document.addEventListener('focusin', function (e) { if (e.target.matches && e.target.matches('input,select,textarea')) { typing = true; update(); } });
+  document.addEventListener('focusout', function () { typing = false; update(); });
+  update();
+})();
