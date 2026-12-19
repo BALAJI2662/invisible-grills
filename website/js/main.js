@@ -31,7 +31,7 @@
     burger.addEventListener('click', function () {
       var open = nav.classList.toggle('open');
       burger.setAttribute('aria-expanded', open);
-      document.body.style.overflow = open ? 'hidden' : '';
+      document.documentElement.style.overflow = open ? 'hidden' : '';
     });
   }
   document.querySelectorAll('.dd > button').forEach(function (btn) {
@@ -97,10 +97,10 @@
       img.src = links[idx].getAttribute('href');
       img.alt = (links[idx].querySelector('img') || {}).alt || '';
     }
-    function close() { lb.classList.remove('open'); document.body.style.overflow = ''; }
+    function close() { lb.classList.remove('open'); document.documentElement.style.overflow = ''; }
     links.forEach(function (a, i) {
       a.addEventListener('click', function (e) {
-        e.preventDefault(); show(i); lb.classList.add('open'); document.body.style.overflow = 'hidden';
+        e.preventDefault(); show(i); lb.classList.add('open'); document.documentElement.style.overflow = 'hidden';
       });
     });
     lb.querySelector('.lb-close').onclick = close;

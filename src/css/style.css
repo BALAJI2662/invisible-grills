@@ -14,7 +14,7 @@
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;font-family:var(--font-body);font-size:16px;line-height:1.65;color:var(--text);background:var(--white);overflow-x:hidden}
+body{margin:0;font-family:var(--font-body);font-size:16px;line-height:1.65;color:var(--text);background:var(--white);overflow-x:clip}
 img,video{max-width:100%;height:auto;display:block}
 a{color:inherit}
 h1,h2,h3,h4{font-family:var(--font-head);line-height:1.18;margin:0 0 .6em;color:var(--ink);letter-spacing:-.02em}
@@ -389,3 +389,9 @@ svg.i{width:1.2em;height:1.2em;flex:none;fill:none;stroke:currentColor;stroke-wi
 .footer .logo .logo-text b{color:#fff}
 .footer .logo .logo-text small{color:var(--accent-light)}
 @media (max-width:600px){.logo-shield{height:42px}.logo .logo-text b{font-size:1.22rem}.logo .logo-text small{font-size:.62rem;letter-spacing:.16em}}
+/* Phone header fix: "clip" hides sideways overflow without breaking the sticky header
+   under the phone browser's sliding address bar. Old browsers fall back to hidden. */
+html{overflow-x:clip}
+@supports not (overflow-x:clip){html,body{overflow-x:hidden}}
+/* Header glass: more solid on phones so dark sections don't show through */
+@media (max-width:900px){.header::before{background:rgba(255,255,255,.9)}}
