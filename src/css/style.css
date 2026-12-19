@@ -381,3 +381,11 @@ svg.i{width:1.2em;height:1.2em;flex:none;fill:none;stroke:currentColor;stroke-wi
 .quote-card.hero-form .form input,.quote-card.hero-form .form select{background-color:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22)}
 .quote-card.hero-form .form input::placeholder{color:rgba(255,255,255,.6)}
 .quote-card.hero-form .form input:focus,.quote-card.hero-form .form select:focus{background-color:rgba(255,255,255,.18);border-color:rgba(255,255,255,.6)}
+/* Logo: shield picture + name in the site's own fonts */
+.logo-shield{height:52px;width:auto;display:block;flex:none;filter:drop-shadow(0 2px 3px rgba(6,21,51,.18))}
+.logo .logo-text b{font-family:var(--font-head);font-weight:800;font-size:1.55rem;letter-spacing:.02em;color:var(--brand);line-height:1}
+.logo .logo-text small{font-family:var(--font-body,inherit);font-weight:600;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);margin-top:4px}
+.footer .logo-shield{height:60px;filter:none}
+.footer .logo .logo-text b{color:#fff}
+.footer .logo .logo-text small{color:var(--accent-light)}
+@media (max-width:600px){.logo-shield{height:42px}.logo .logo-text b{font-size:1.22rem}.logo .logo-text small{font-size:.62rem;letter-spacing:.16em}}

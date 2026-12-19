@@ -204,7 +204,7 @@ def header(base, active):
 </div></div>"""
     return f"""{topbar}
 <header class="header"><div class="wrap">
-<a class="logo" href="{base}" aria-label="{e(CFG['business_name'])} home"><img class="logo-img" src="{base}img/logo.png" width="684" height="148" alt="{e(CFG['business_name'])} logo" fetchpriority="high"></a>
+<a class="logo" href="{base}" aria-label="{e(CFG['business_name'])} home"><img class="logo-shield" src="{base}img/logo-shield-192.png" width="183" height="192" alt="" fetchpriority="high"><span class="logo-text"><b>JOGENDRA</b><small>Invisible Grills</small></span></a>
 <nav class="nav" id="nav" aria-label="Main">
 <a href="{base}"{cur('home')}>Home</a>
 <div class="dd"><button type="button" aria-expanded="false" aria-haspopup="true">Services {icon("chev")}</button><div class="dd-menu">{svc_links}<a href="{base}services/"><b>View all services</b></a></div></div>
@@ -243,7 +243,7 @@ def footer(base):
     addr = f'<li>{icon("pin")} {e(CFG["address"])}</li>' if CFG.get("address") else f'<li>{icon("pin")} {e(CITY)}, {e(CFG.get("state",""))}</li>'
     return f"""<footer class="footer"><div class="wrap">
 <div class="cols">
-<div><a class="logo" href="{base}"><img class="logo-img" src="{base}img/logo.png" width="684" height="148" alt="{e(CFG['business_name'])} logo" loading="lazy"></a>
+<div><a class="logo" href="{base}" aria-label="{e(CFG['business_name'])} home"><img class="logo-shield" src="{base}img/logo-shield-192.png" width="183" height="192" alt="" loading="lazy"><span class="logo-text"><b>JOGENDRA</b><small>Invisible Grills</small></span></a>
 <p style="margin-top:16px">Invisible grills for balconies, windows and duct areas in {e(CITY)}. Safe for kids and pets, without losing your view.</p></div>
 <div><h4>Company</h4><ul><li><a href="{base}about/">About Us</a></li><li><a href="{base}projects/">Projects</a></li><li><a href="{base}gallery/">Gallery</a></li><li><a href="{base}services/">All Services</a></li><li><a href="{base}contact/">Contact</a></li></ul></div>
 <div><h4>Services</h4><ul>{svc}</ul></div>
@@ -757,7 +757,7 @@ def build_static():
     (OUT / "js").mkdir(parents=True, exist_ok=True)
     shutil.copy(ROOT / "src/css/style.css", OUT / "css/style.css")
     shutil.copy(ROOT / "src/js/main.js", OUT / "js/main.js")
-    for f in ("logo.png", "logo-icon.png", "logo-icon-512.png"): shutil.copy(ROOT / "src" / f, OUT / "img" / f)
+    for f in ("logo.png", "logo-icon.png", "logo-icon-512.png", "logo-shield-192.png"): shutil.copy(ROOT / "src" / f, OUT / "img" / f)
     urls = ["/", "/services/", *[f"/services/{s['slug']}/" for s in SERVICES], "/projects/", "/gallery/", "/about/", "/contact/",
             *[f"/invisible-grills-in-{slugify(a)}/" for a in AREAS]]
     today = date.today().isoformat()
