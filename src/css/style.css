@@ -375,3 +375,9 @@ svg.i{width:1.2em;height:1.2em;flex:none;fill:none;stroke:currentColor;stroke-wi
 .quote-card.hero-form .form input:focus,.quote-card.hero-form .form select:focus{border-color:#fff;background-color:rgba(255,255,255,.2);box-shadow:0 0 0 4px rgba(255,255,255,.18)}
 .quote-card.hero-form .form select option{color:var(--text);background:#fff}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.quote-card.hero-form{background:rgba(10,31,68,.88)}}
+/* Hero form uses the same tint as the "Trusted by" badge */
+.quote-card.hero-form{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);box-shadow:0 30px 60px -24px rgba(0,0,0,.45);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.quote-card.hero-form p,.quote-card.hero-form .form-note{color:rgba(255,255,255,.8)}
+.quote-card.hero-form .form input,.quote-card.hero-form .form select{background-color:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22)}
+.quote-card.hero-form .form input::placeholder{color:rgba(255,255,255,.6)}
+.quote-card.hero-form .form input:focus,.quote-card.hero-form .form select:focus{background-color:rgba(255,255,255,.18);border-color:rgba(255,255,255,.6)}
