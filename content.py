@@ -249,6 +249,9 @@ PHOTO_CAPTIONS = {
     "invisible-grill-night-premium-2": "Invisible grill balcony lit up at night",
     "invisible-grill-window-duct": "Invisible grill on a window and duct area",
     "invisible-grill-with-cloth-hanger": "Utility area invisible grill with cloth hanger",
+    "invisible-grill-highrise-open-view": "High-rise balcony invisible grill with a wide open view",
+    "invisible-grill-glass-railing-balcony": "Invisible grill above a glass railing balcony",
+    "invisible-grill-horizontal-apartment-view": "Horizontal invisible grill cables on an apartment balcony",
 }
 
 
