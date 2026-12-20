@@ -130,6 +130,7 @@
       }
       if (err) err.style.display = 'none';
       var area = (fd.get('area') || '').toString();
+      if (area === '__other') area = (fd.get('area_other') || '').toString().trim() || 'Other area';
       var type = (fd.get('type') || '').toString();
       var msg = (fd.get('message') || '').toString();
       var text = 'Hi, I need a quote for invisible grills.\n' +
@@ -236,4 +237,17 @@
   document.addEventListener('focusin', function (e) { if (e.target.matches && e.target.matches('input,select,textarea')) { typing = true; update(); } });
   document.addEventListener('focusout', function () { typing = false; update(); });
   update();
+})();
+
+/* "Other area": show a box the customer can type into */
+(function () {
+  document.querySelectorAll('form[data-quote] select[name="area"]').forEach(function (sel) {
+    var box = sel.parentNode.querySelector('.area-other');
+    if (!box) return;
+    sel.addEventListener('change', function () {
+      var other = sel.value === '__other';
+      box.hidden = !other;
+      if (other) box.focus();
+    });
+  });
 })();

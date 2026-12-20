@@ -321,14 +321,15 @@ def base_for(path):
 
 # ------------------------------------------------------------------ reusable sections
 def quote_form(loc, compact=False):
-    area_opts = "".join(f"<option>{e(a)}</option>" for a in AREAS) + "<option>Other area</option>"
+    area_opts = "".join(f"<option>{e(a)}</option>" for a in AREAS) + '<option value="__other">Other area (type below)</option>'
     type_opts = "".join(f"<option>{e(s['nav'])}</option>" for s in SERVICES)
     extra = "" if compact else f"""<div><label for="type-{loc}">What do you want covered?</label><select id="type-{loc}" name="type">{type_opts}</select></div>
 <div><label for="msg-{loc}">Details (optional)</label><textarea id="msg-{loc}" name="message" rows="3" placeholder="e.g. 2 balconies, 12th floor"></textarea></div>"""
     return f"""<form class="form" data-quote="{loc}" novalidate>
 <div class="row2"><div><label for="name-{loc}">Your name</label><input id="name-{loc}" name="name" autocomplete="name" required></div>
 <div><label for="phone-{loc}">Mobile number</label><input id="phone-{loc}" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit number" required></div></div>
-<div><label for="area-{loc}">Your area</label><select id="area-{loc}" name="area">{area_opts}</select></div>
+<div><label for="area-{loc}">Your area</label><select id="area-{loc}" name="area"><option value="">Select your area</option>{area_opts}</select>
+<input class="area-other" id="area-other-{loc}" name="area_other" placeholder="Type your area, e.g. Banashankari" aria-label="Your area" hidden></div>
 {extra}
 <p class="form-error" role="alert"></p>
 <button class="btn btn-call btn-block" type="submit">Get Free Quote {icon("arrow")}</button>
@@ -802,6 +803,7 @@ if __name__ == "__main__":
     build_home(); build_services_index()
     for s in SERVICES: build_service(s)
     build_gallery(); build_projects(); build_about(); build_contact(); build_thanks()
+    for d in OUT.glob("invisible-grills-in-*"): shutil.rmtree(d)
     for a in AREAS: build_area(a)
     n = len(list(OUT.rglob("index.html")))
     print(f"Done: {n} pages in {OUT}")
