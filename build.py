@@ -30,7 +30,8 @@ PRICE = CFG.get("price_from", "")
 
 def fill(s):
     price_line = f"Prices start from {PRICE} per sq ft. " if PRICE else ""
-    return s.replace("{city}", CITY).replace("{areas}", ", ".join(AREAS[:6])).replace("{price_line}", price_line)
+    team = (f"Jogendra Invisible Grills is a new company, but our installers are not new: the team has {CFG['years_experience']} years of hands-on experience and {CFG['installations_done']} installations behind it. " if CFG.get("years_experience") and CFG.get("installations_done") else "")
+    return s.replace("{team_line}", team).replace("{city}", CITY).replace("{areas}", ", ".join(AREAS[:6])).replace("{price_line}", price_line)
 
 
 def wa_link(text="Hi, I need a quote for invisible grills."):
@@ -414,7 +415,7 @@ def video(name, label, tag="", portrait=False, autoplay=False):
 
 # ------------------------------------------------------------------ pages
 def stats_band():
-    items = [(CFG.get("installations_done"), "Homes Secured"), (CFG.get("years_experience"), "Years Experience"),
+    items = [(CFG.get("installations_done"), "Installs by Our Team"), (CFG.get("years_experience"), "Years Team Experience"),
              (f"{len(AREAS)}+", "Areas Served"), ("24/7", "Always Available")]
     cells = "".join(f'<div class="sb-item"><b data-count="{e(v)}">{e(v)}</b><span>{e(l)}</span></div>' for v, l in items if v)
     return f'<section class="stats-band"><div class="wrap">{cells}</div></section>'
@@ -433,7 +434,7 @@ def features_cards():
 def story_block(b, heading=True):
     paras = "".join(f"<p>{e(fill(p))}</p>" for p in ABOUT)
     yrs = CFG.get("years_experience")
-    badge = f'<div class="exp-badge"><b>{e(yrs)}</b><span>Years of Trust</span></div>' if yrs else ""
+    badge = f'<div class="exp-badge"><b>{e(yrs)}</b><span>Years Team Experience</span></div>' if yrs else ""
     return f"""<section class="section"><div class="wrap grid-2">
 <div class="reveal story-img">{img("invisible-grill-curved-balcony-wide", "Curved balcony fully covered with invisible grill", b, "(max-width: 991px) 100vw, 50vw")}{badge}</div>
 <div class="reveal"><span class="eyebrow">Our Story</span><h2>Safety Without <span class="hl">Compromise</span></h2>{paras}
@@ -485,7 +486,7 @@ def build_home():
     b = ""
     ticks = "".join(f"<li>{icon('check')}<span>{e(t)}</span></li>" for t in HERO["ticks"])
     stats = ""
-    st = [(CFG.get("years_experience"), "Years experience"), (CFG.get("installations_done"), "Homes secured"),
+    st = [(CFG.get("years_experience"), "Years team experience"), (CFG.get("installations_done"), "Installs by our team"),
           (PRICE, "Per sq ft onwards")]
     st = [(v, l) for v, l in st if v]
     if st:
@@ -503,7 +504,7 @@ def build_home():
 <div class="hero-bg slider">{img("hero-invisible-grill-skyline-view", "Balcony with invisible grill and open city skyline view", b, "100vw", lazy=False, cls="slide on")}{"".join(img(n, PHOTO_CAPTIONS.get(n, ""), b, "100vw", cls="slide") for n in ("invisible-grill-curved-balcony-sunset", "invisible-grill-highrise-city-view", "invisible-grill-night-premium"))}</div>
 <div class="wrap">
 <div>
-<span class="badge">{icon("shield")} Trusted by {e(CFG.get("installations_done") or "")} families in {e(CITY)}</span>
+<span class="badge">{icon("shield")} Experienced team · {e(CFG.get("installations_done") or "")} installs in {e(CITY)}</span>
 <h1>{HERO['h1']}</h1>
 <p class="hero-sub">{e(HERO['sub'])}</p>
 <ul class="ticks">{ticks}</ul>

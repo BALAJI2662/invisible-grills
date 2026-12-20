@@ -228,7 +228,7 @@ FAQS = [
 
 ABOUT = [
     "We are a {city} team that does one thing: invisible grills. Because we focus on a single product, we know it deeply, from choosing the right cable and spacing for your balcony to tensioning every cable correctly.",
-    "Most of our customers are families on high floors who want their children and pets safe, but do not want their balcony to feel like a cage. Every job starts with a free site visit, a clear price and a clean installation.",
+    "{team_line}Most of the homes we work on belong to families on high floors who want their children and pets safe, but do not want their balcony to feel like a cage. Every job starts with a free site visit, a clear price and a clean installation.",
 ]
 
 
