@@ -295,8 +295,8 @@ def page(path, title, desc, body, active="", schemas=(), noindex=False, og_img="
 <meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0e1726">
-<link rel="icon" href="{base}img/logo-icon.png" type="image/png">
-<link rel="apple-touch-icon" href="{base}img/logo-icon-512.png">
+<link rel="icon" href="{base}img/logo-icon.png?v=2" type="image/png">
+<link rel="apple-touch-icon" href="{base}img/logo-icon-512.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap">
@@ -780,6 +780,9 @@ def build_static():
     shutil.copy(ROOT / "src/css/style.css", OUT / "css/style.css")
     shutil.copy(ROOT / "src/js/main.js", OUT / "js/main.js")
     for f in ("logo.png", "logo-icon.png", "logo-icon-512.png", "logo-shield-192.png"): shutil.copy(ROOT / "src" / f, OUT / "img" / f)
+    # /favicon.ico: browsers and Google ask for it even when the page links a PNG icon
+    from PIL import Image
+    Image.open(ROOT / "src/logo-icon-512.png").save(OUT / "favicon.ico", sizes=[(16, 16), (32, 32), (48, 48)])
     urls = ["/", "/services/", *[f"/services/{s['slug']}/" for s in SERVICES], "/projects/", "/gallery/", "/about/", "/contact/",
             *[f"/invisible-grills-in-{slugify(a)}/" for a in AREAS]]
     today = date.today().isoformat()
