@@ -217,7 +217,7 @@ FAQS = [
     ("Do invisible grills rust?",
      "We use 316 grade stainless steel cables, which are made to resist rust in rain and sun. You never need to paint them."),
     ("How much do invisible grills cost?",
-     "The price depends on the size of the area (in square feet), the cable thickness and the gap between cables. Call us for a free site visit and we will give you an exact quote."),
+     "{price_line}The final price depends on the size of the area (in square feet), the cable thickness and the gap between cables. Call us for a free site visit and we will give you an exact quote."),
     ("How long does installation take?",
      "It depends on the size of the area. We tell you the exact time during the free site visit, and our team cleans up after the work."),
     ("Can invisible grills be cut in an emergency?",

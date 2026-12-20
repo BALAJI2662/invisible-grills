@@ -25,8 +25,12 @@ WA_NUM = digits(CFG.get("whatsapp") or CFG.get("phone"))
 DOMAIN = CFG["domain"].rstrip("/")
 
 
+PRICE = CFG.get("price_from", "")
+
+
 def fill(s):
-    return s.replace("{city}", CITY).replace("{areas}", ", ".join(AREAS[:6]))
+    price_line = f"Prices start from {PRICE} per sq ft. " if PRICE else ""
+    return s.replace("{city}", CITY).replace("{areas}", ", ".join(AREAS[:6])).replace("{price_line}", price_line)
 
 
 def wa_link(text="Hi, I need a quote for invisible grills."):
@@ -172,7 +176,7 @@ def business_schema():
         "image": DOMAIN + "/img/og-image.jpg",
         "logo": DOMAIN + "/img/logo-icon-512.png",
         "telephone": PHONE_TEL,
-        "priceRange": "₹₹",
+        "priceRange": f"From {PRICE} per sq ft" if PRICE else "₹₹",
         "address": {"@type": "PostalAddress", "addressLocality": CITY, "addressRegion": CFG.get("state", ""), "addressCountry": "IN"},
         "areaServed": [{"@type": "City", "name": CITY}] + [{"@type": "Place", "name": f"{a}, {CITY}"} for a in AREAS],
     }
@@ -382,6 +386,7 @@ def reviews_block():
 
 def specs_table():
     rows = "".join(f"<tr><td>{e(k)}</td><td>{e(v)}</td></tr>" for k, v in CFG.get("specs", []))
+    if PRICE: rows += f"<tr><td>Starting price</td><td>From {e(PRICE)} per sq ft</td></tr>"
     if CFG.get("warranty"): rows += f"<tr><td>Warranty</td><td>{e(CFG['warranty'])}</td></tr>"
     return f'<table class="spec">{rows}</table>'
 
@@ -480,7 +485,8 @@ def build_home():
     b = ""
     ticks = "".join(f"<li>{icon('check')}<span>{e(t)}</span></li>" for t in HERO["ticks"])
     stats = ""
-    st = [(CFG.get("years_experience"), "Years experience"), (CFG.get("installations_done"), "Homes secured")]
+    st = [(CFG.get("years_experience"), "Years experience"), (CFG.get("installations_done"), "Homes secured"),
+          (PRICE, "Per sq ft onwards")]
     st = [(v, l) for v, l in st if v]
     if st:
         stats = '<div class="stats">' + "".join(f'<div class="stat"><b>{e(v)}</b><span>{l}</span></div>' for v, l in st) + "</div>"
