@@ -7,7 +7,7 @@ import json, os, re, shutil, subprocess, html
 from datetime import date
 from pathlib import Path
 
-from content import SERVICES, HERO, TRUST, WHY, STEPS, FAQS, ABOUT, PHOTO_CAPTIONS
+from content import SERVICES, HERO, TRUST, WHY, STEPS, FAQS, ABOUT, PHOTO_CAPTIONS, AREA_INFO
 
 ROOT = Path(__file__).parent
 OUT = ROOT / "website"
@@ -733,31 +733,43 @@ def build_area(a):
     slug = slugify(a)
     path = f"/invisible-grills-in-{slug}/"; b = base_for(path)
     crumbs = [("Home", "/"), (f"Invisible Grills in {a}", path)]
-    others = [x for x in AREAS if x != a][:6]
-    near = ", ".join(others)
-    faqs = [(f"Do you install invisible grills in {a}?", f"Yes. We install invisible grills for balconies, windows and duct areas in {a} and nearby areas of {CITY}. Call us for a free site visit."),
+    info = AREA_INFO.get(a)
+    if info:
+        links = [x for x in info["links"] if x in AREAS]
+        intro = f"<p>{e(info['intro'])}</p><p>{e(info['homes'])}</p>"
+        tips = f"""<h2>Tips for homes in {e(a)}</h2>
+<ul>{"".join(f"<li>{icon('check')}<span>{e(t)}</span></li>" for t in info["tips"])}</ul>"""
+        first_faq = [info["faq"]]
+        meta = info["meta"]
+        near_html = (f'<p style="margin-top:24px">We also visit homes in {e(info["near"])}.'
+                     + (" Nearby area pages: " + ", ".join(f'<a href="{b}invisible-grills-in-{slugify(x)}/">Invisible grills in {e(x)}</a>' for x in links) + "." if links else "")
+                     + "</p>")
+    else:
+        intro = f"<p>Living in an apartment or independent house in {e(a)}? Our team installs invisible grills on balconies, windows and duct areas across {e(a)}. You keep the view, light and breeze, and your children and pets stay safe.</p>"
+        tips = ""; first_faq = []
+        meta = f"Invisible grills in {a}, {CITY} for balconies and windows. Child and pet safe, no blocked view. Free site visit. Call {CFG['phone']}."
+        near_html = f'<p style="margin-top:24px">We also serve nearby areas: {e(", ".join([x for x in AREAS if x != a][:6]))}.</p>'
+    faqs = [*first_faq,
             (f"How soon can you visit my home in {a}?", "As early as possible. Call or WhatsApp us and we'll fix the earliest time that suits you."),
-            *FAQS[1:5]]
+            *FAQS[1:4]]
     body = f"""{page_head(b, f"Invisible Grills in {e(a)}, {e(CITY)}", f"Child and pet safe balconies and windows for homes in {e(a)}. Free site visit and quote.", crumbs, "invisible-grill-balcony-cloudy")}
 <section class="section"><div class="wrap svc-layout">
 <article class="prose">
 <h2>Invisible grill installation in {e(a)}</h2>
-<p>Living in an apartment or independent house in {e(a)}? Our team installs invisible grills on balconies, windows and duct areas across {e(a)}. You keep the view, light and breeze, and your children and pets stay safe.</p>
+{intro}
 <p>Every job starts with a free site visit. We measure, show you cable samples and give you a clear price. Then our trained team installs and tensions every cable.</p>
+{tips}
 <h2>Services in {e(a)}</h2>
 <ul>{"".join(f'<li>{icon("check")}<span><a href="{b}services/{s["slug"]}/">{e(s["name"])}</a></span></li>' for s in SERVICES)}</ul>
-<h2>Why families in {e(a)} choose us</h2>
-<ul>{"".join(f"<li>{icon('check')}<span>{t}</span></li>" for t in ["Free site visit and measurement", "316 grade stainless steel cables", "Child and pet safe cable gap", "Clean, neat installation"])}</ul>
-<h2>Questions</h2>
+<h2>Questions from {e(a)} homeowners</h2>
 {faq_block(faqs)}
-<p style="margin-top:24px">We also serve nearby areas: {e(near)}.</p>
+{near_html}
 </article>
 <aside class="svc-side"><div class="panel"><h3>Free Quote in {e(a)}</h3>{quote_form("area", compact=True)}</div>
 <div class="panel"><h3>Specifications</h3>{specs_table()}</div></aside>
 </div></section>
 {cta_band()}"""
-    page(path, f"Invisible Grills in {a}, {CITY} | {CFG['short_name']}",
-         f"Invisible grills in {a}, {CITY} for balconies and windows. Child and pet safe, no blocked view. Free site visit. Call {CFG['phone']}.",
+    page(path, f"Invisible Grills in {a}, {CITY} | {CFG['short_name']}", meta,
          body, "", [faq_schema(faqs), crumb_schema(crumbs)])
 
 
