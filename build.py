@@ -7,7 +7,7 @@ import json, os, re, shutil, subprocess, html
 from datetime import date
 from pathlib import Path
 
-from content import SERVICES, HERO, TRUST, WHY, STEPS, FAQS, ABOUT
+from content import SERVICES, HERO, TRUST, WHY, STEPS, FAQS, ABOUT, PHOTO_CAPTIONS
 
 ROOT = Path(__file__).parent
 OUT = ROOT / "website"
@@ -496,11 +496,11 @@ def build_home():
     gal = ["invisible-grill-curved-balcony-sunset", "invisible-grill-night-premium", "invisible-grill-apartment-balcony",
            "invisible-grill-independent-house-closeup", "invisible-grill-cable-detail", "invisible-grill-curved-balcony-wide",
            "invisible-grill-horizontal-cables", "invisible-grill-highrise-city-view"]
-    gallery = "".join(f'<a href="img/{g}-1600.webp" data-lightbox class="reveal">{img(g, "Invisible grill installation: " + g.replace("invisible-grill-", "").replace("-", " "), b, "(max-width: 600px) 50vw, 25vw")}</a>' for g in gal)
+    gallery = "".join(f'<a href="img/{g}-1600.webp" data-lightbox class="reveal">{img(g, PHOTO_CAPTIONS.get(g, "Invisible grill installation"), b, "(max-width: 600px) 50vw, 25vw")}</a>' for g in gal)
 
     body = f"""
 <section class="hero">
-<div class="hero-bg slider">{img("hero-invisible-grill-skyline-view", "Balcony with invisible grill and open city skyline view", b, "100vw", lazy=False, cls="slide on")}{"".join(img(n, "", b, "100vw", cls="slide") for n in ("invisible-grill-curved-balcony-sunset", "invisible-grill-highrise-city-view", "invisible-grill-night-premium"))}</div>
+<div class="hero-bg slider">{img("hero-invisible-grill-skyline-view", "Balcony with invisible grill and open city skyline view", b, "100vw", lazy=False, cls="slide on")}{"".join(img(n, PHOTO_CAPTIONS.get(n, ""), b, "100vw", cls="slide") for n in ("invisible-grill-curved-balcony-sunset", "invisible-grill-highrise-city-view", "invisible-grill-night-premium"))}</div>
 <div class="wrap">
 <div>
 <span class="badge">{icon("shield")} Trusted by {e(CFG.get("installations_done") or "")} families in {e(CITY)}</span>
@@ -672,9 +672,11 @@ def build_gallery():
     for n in names:
         w, h = IMG[n]
         cls = ' class="wide reveal"' if w > h else ' class="reveal"'
-        items += f'<a href="{b}img/{n}-1600.webp" data-lightbox{cls}>{img(n, "Invisible grill installation: " + n.replace("invisible-grill-", "").replace("hero-", "").replace("-", " "), b, "(max-width: 600px) 50vw, 25vw")}</a>'
+        cap = PHOTO_CAPTIONS.get(n, "Invisible grill installation")
+        items += f'<a href="{b}img/{n}-1600.webp" data-lightbox{cls}>{img(n, cap, b, "(max-width: 600px) 50vw, 25vw")}<span class="cap">{e(cap)}</span></a>'
     body = f"""{page_head(b, "Our Work: Photo Gallery", f"Real invisible grill installations from homes across {e(CITY)}.", crumbs, "invisible-grill-curved-balcony-sunset")}
 <section class="section"><div class="wrap"><div class="head center"><span class="eyebrow">Photos</span><h2>Installation Gallery</h2><p class="lead">Tap any photo to see it bigger.</p></div>
+<div class="prose center" style="max-width:760px;margin:0 auto 28px"><p>These are invisible grills we have fitted on balconies, windows, duct areas and utility areas in apartments and independent houses across {e(CITY)}. Every grill uses 316 grade stainless steel cables in an aluminium track, set at a child and pet safe gap, so the view, light and breeze stay open. Want the same for your home? Call or WhatsApp us for a free site visit and quote.</p></div>
 <div class="gallery">{items}</div></div></section>
 {cta_band()}"""
     page(path, f"Invisible Grills Photos | {CITY} Installations",
@@ -753,7 +755,7 @@ def build_area(a):
 <div class="panel"><h3>Specifications</h3>{specs_table()}</div></aside>
 </div></section>
 {cta_band()}"""
-    page(path, f"Invisible Grills in {a}, {CITY} | Free Site Visit | Call Now",
+    page(path, f"Invisible Grills in {a}, {CITY} | {CFG['short_name']}",
          f"Invisible grills in {a}, {CITY} for balconies and windows. Child and pet safe, no blocked view. Free site visit. Call {CFG['phone']}.",
          body, "", [faq_schema(faqs), crumb_schema(crumbs)])
 

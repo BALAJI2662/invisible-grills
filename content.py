@@ -230,3 +230,23 @@ ABOUT = [
     "We are a {city} team that does one thing: invisible grills. Because we focus on a single product, we know it deeply, from choosing the right cable and spacing for your balcony to tensioning every cable correctly.",
     "Most of our customers are families on high floors who want their children and pets safe, but do not want their balcony to feel like a cage. Every job starts with a free site visit, a clear price and a clean installation.",
 ]
+
+
+# Short descriptions for each photo: used as alt text (for Google Images)
+# and as the caption under each photo on the gallery page.
+PHOTO_CAPTIONS = {
+    "hero-invisible-grill-skyline-view": "Balcony invisible grill with an open city skyline view",
+    "invisible-grill-apartment-balcony": "Invisible grill on an apartment balcony",
+    "invisible-grill-balcony-cloudy": "Balcony invisible grill with a clear, open view",
+    "invisible-grill-cable-detail": "Close-up of 316 stainless steel invisible grill cables",
+    "invisible-grill-curved-balcony-sunset": "Invisible grill on a curved balcony at sunset",
+    "invisible-grill-curved-balcony-wide": "Wide view of a curved balcony with invisible grills",
+    "invisible-grill-highrise-city-view": "High-rise apartment balcony with invisible grills and city view",
+    "invisible-grill-horizontal-cables": "Horizontal invisible grill cables on a balcony",
+    "invisible-grill-independent-house": "Invisible grills on an independent house",
+    "invisible-grill-independent-house-closeup": "Close-up of invisible grills on an independent house",
+    "invisible-grill-night-premium": "Balcony invisible grill at night",
+    "invisible-grill-night-premium-2": "Invisible grill balcony lit up at night",
+    "invisible-grill-window-duct": "Invisible grill on a window and duct area",
+    "invisible-grill-with-cloth-hanger": "Utility area invisible grill with cloth hanger",
+}
