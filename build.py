@@ -260,7 +260,7 @@ def footer(base):
 <li>{icon("clock")} {e(CFG.get('hours',''))}</li>
 </ul></div>
 </div>
-<div class="footer-bottom">© <span data-year>{date.today().year}</span> {e(CFG['business_name'])}. All rights reserved. · <a href="{base}about/">About</a> · <a href="{base}contact/">Contact</a></div>
+<div class="footer-bottom">© <span data-year>{date.today().year}</span> {e(CFG['business_name'])}. All rights reserved. · <a href="{base}about/">About</a> · <a href="{base}contact/">Contact</a> · <a href="{base}privacy-policy/">Privacy Policy</a></div>
 </div></footer>
 <div class="float-stack">
 <a class="fl fl-call" href="tel:{PHONE_TEL}" data-loc="float" aria-label="Call us">{icon("phone")}</a>
@@ -299,7 +299,9 @@ def page(path, title, desc, body, active="", schemas=(), noindex=False, og_img="
 <link rel="apple-touch-icon" href="{base}img/logo-icon-512.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap"></noscript>
 <link rel="stylesheet" href="{base}css/style.css">
 {tracking_head()}{ld}</head>
 <body>
@@ -314,6 +316,7 @@ def page(path, title, desc, body, active="", schemas=(), noindex=False, og_img="
 </body>
 </html>
 """
+    doc = doc.replace("__BASE__", base)
     dst = OUT / path.strip("/") / "index.html" if path.strip("/") else OUT / "index.html"
     dst.parent.mkdir(parents=True, exist_ok=True)
     dst.write_text(doc, encoding="utf-8")
@@ -338,7 +341,7 @@ def quote_form(loc, compact=False):
 {extra}
 <p class="form-error" role="alert"></p>
 <button class="btn btn-call btn-block" type="submit">Get Free Quote {icon("arrow")}</button>
-<p class="form-note">We reply quickly on WhatsApp. No spam.</p>
+<p class="form-note">We reply quickly on WhatsApp. No spam. <a href="__BASE__privacy-policy/">Privacy policy</a></p>
 </form>"""
 
 
@@ -729,6 +732,32 @@ def build_thanks():
     page(path, f"Thank You | {CFG['short_name']}", "Thank you for your request.", body, "", noindex=True)
 
 
+def build_privacy():
+    path = "/privacy-policy/"; b = base_for(path)
+    crumbs = [("Home", "/"), ("Privacy Policy", path)]
+    name, email, phone = CFG["business_name"], CFG.get("email", ""), CFG["phone"]
+    updated = "20 December 2026"
+    secs = [
+        ("Who we are", f"{name} installs invisible grills in {CITY}, {CFG.get('state', 'Karnataka')}. This page explains what information we collect on {DOMAIN.replace('https://', '')} and how we use it."),
+        ("What we collect", "When you fill in our quote form, we collect your name, mobile number, area and any details you choose to type, such as the number of balconies. When you call, WhatsApp or email us, we receive your phone number, WhatsApp name or email address and your message. We do not ask for payment details on this website."),
+        ("How the quote form works", "When you press \"Get Free Quote\", your details open in WhatsApp as a message to us. Nothing is sent until you press send in WhatsApp. WhatsApp's own privacy policy applies to messages sent there."),
+        ("How we use your information", "Only to reply to you: to call or message you back, plan a site visit, give you a quote and complete your installation. We do not sell, rent or trade your details, and we do not add you to marketing lists without asking."),
+        ("Website measurement and advertising", "We may use Google Analytics, Google Ads and the Meta (Facebook and Instagram) Pixel to understand how visitors use the site and to see which of our ads lead to calls or enquiries. These services may set cookies and receive information such as the pages you visit, the device and browser you use, and whether you tapped a call or WhatsApp button. They do not receive your form details. You can limit ad personalisation in your Google account (adssettings.google.com) and in Facebook's ad settings, and you can block or delete cookies in your browser."),
+        ("How long we keep it", "We keep enquiry details only as long as we need them to serve you, handle any warranty or service request, and meet legal or tax requirements."),
+        ("Your choices", "You can ask us to see, correct or delete the details we hold about you, or to stop contacting you, at any time. Contact us using the details below and we will respond within a reasonable time."),
+        ("Children", "This website is meant for adults arranging work on their homes. We do not knowingly collect information from children."),
+        ("Changes to this policy", f"If we change how we handle information, we will update this page and the date below. Last updated: {updated}."),
+    ]
+    contact = f'<p>Phone / WhatsApp: <a href="tel:{PHONE_TEL}">{e(phone)}</a>' + (f'<br>Email: <a href="mailto:{e(email)}">{e(email)}</a>' if email else "") + "</p>"
+    body = f"""{page_head(b, "Privacy Policy", f"How {e(name)} handles your information.", crumbs, "invisible-grill-cable-detail")}
+<section class="section"><div class="wrap"><article class="prose" style="max-width:760px;margin:0 auto">
+{"".join(f"<h2>{e(h)}</h2><p>{e(t)}</p>" for h, t in secs)}
+<h2>Contact us</h2>{contact}
+</article></div></section>"""
+    page(path, f"Privacy Policy | {CFG['short_name']}", f"Privacy policy for {name}: what we collect through our website, calls and WhatsApp, and how we use it.",
+         body, "", [crumb_schema(crumbs)])
+
+
 def build_area(a):
     slug = slugify(a)
     path = f"/invisible-grills-in-{slug}/"; b = base_for(path)
@@ -783,7 +812,7 @@ def build_static():
     # /favicon.ico: browsers and Google ask for it even when the page links a PNG icon
     from PIL import Image
     Image.open(ROOT / "src/logo-icon-512.png").save(OUT / "favicon.ico", sizes=[(16, 16), (32, 32), (48, 48)])
-    urls = ["/", "/services/", *[f"/services/{s['slug']}/" for s in SERVICES], "/projects/", "/gallery/", "/about/", "/contact/",
+    urls = ["/", "/services/", *[f"/services/{s['slug']}/" for s in SERVICES], "/projects/", "/gallery/", "/about/", "/contact/", "/privacy-policy/",
             *[f"/invisible-grills-in-{slugify(a)}/" for a in AREAS]]
     today = date.today().isoformat()
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
@@ -826,7 +855,7 @@ if __name__ == "__main__":
     build_static()
     build_home(); build_services_index()
     for s in SERVICES: build_service(s)
-    build_gallery(); build_projects(); build_about(); build_contact(); build_thanks()
+    build_gallery(); build_projects(); build_about(); build_contact(); build_thanks(); build_privacy()
     for d in OUT.glob("invisible-grills-in-*"): shutil.rmtree(d)
     for a in AREAS: build_area(a)
     n = len(list(OUT.rglob("index.html")))
