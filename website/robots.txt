@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /thank-you/
 
-Sitemap: https://jogendrainvisiblegrills.in/sitemap.xml
+Sitemap: https://jogendrainivisiblegrills.in/sitemap.xml
