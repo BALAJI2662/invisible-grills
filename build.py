@@ -171,7 +171,6 @@ def business_schema():
         "@type": "HomeAndConstructionBusiness",
         "@id": DOMAIN + "/#business",
         "name": CFG["business_name"],
-        "alternateName": "MSN Invisible Grills",
         "description": f"Invisible grills for balconies, windows and duct areas in {CITY}.",
         "url": DOMAIN + "/",
         "image": DOMAIN + "/img/og-image.jpg",
